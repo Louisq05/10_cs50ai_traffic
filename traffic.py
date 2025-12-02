@@ -58,7 +58,33 @@ def load_data(data_dir):
     be a list of integer labels, representing the categories for each of the
     corresponding `images`.
     """
-    raise NotImplementedError
+    print(f'Loading images from dataset in directory "{data_dir}"')
+
+    images = []             # Variable declaration : list of images
+    labels = []             # Variable declaration : list of labels
+
+    for foldername in os.listdir(data_dir):                 # Iterate in sign directory
+        try:                                                # Error checking : check if all folders areintegers
+            int(foldername)
+        except ValueError:
+            print("Warning! Non-integer folder name in data directory! Skipping...")
+            continue
+
+        for filename in os.listdir(os.path.join(data_dir, foldername)):         # Iterate in image folders
+            img = cv2.imread(os.path.join(data_dir, foldername, filename))      # Open each image
+            img = cv2.resize(img, (IMG_WIDTH, IMG_HEIGHT))                      # Resize them
+
+            img=img/255                                                         # Normaliz pixel intensities (255 -> 1)
+
+            images.append(img)                                                  # Append resized images in the list
+            labels.append(int(foldername))                                      # Append labels in the list
+
+    if len(images) != len(labels):                                                                  # Error checking : check if tye number of images matches the number of labels
+        sys.exit('Error when loading data, number of images did not match number of labels!')
+    else:
+        print(f'{len(images)}, {len(labels)} labelled images loaded successfully from dataset!')
+
+    return (images, labels)         # Return Images and labels as lists
 
 
 def get_model():
