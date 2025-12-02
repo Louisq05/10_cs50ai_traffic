@@ -93,7 +93,32 @@ def get_model():
     `input_shape` of the first layer is `(IMG_WIDTH, IMG_HEIGHT, 3)`.
     The output layer should have `NUM_CATEGORIES` units, one for each category.
     """
-    raise NotImplementedError
+    
+    model = tf.keras.models.Sequential([                                                                # Model creation (Keras)
+        
+    # First layer :
+    tf.keras.layers.Conv2D(64, (3, 3), activation="relu", input_shape=(IMG_WIDTH, IMG_HEIGHT, 3)),      # Sequential 64 filter and 3x3 convolutional layers
+    tf.keras.layers.MaxPooling2D(pool_size=(2, 2)),                                                     # Add 2x2 pooling 
+
+    # Second layer :
+    tf.keras.layers.Conv2D(64, (3, 3), activation="relu"),                                              # Sequential 64 filter and 3x3 convolutional layers
+    tf.keras.layers.MaxPooling2D(pool_size=(2, 2)),                                                     # Add 2x2 pooling 
+
+    tf.keras.layers.Flatten(),                                                                          # Flatten layers        
+
+    # Hidden layer :
+    tf.keras.layers.Dense(512, activation="relu"),                                                      # Add a dense hidden layer with 512 units 
+    tf.keras.layers.Dropout(0.5),                                                                       # And 50% dropout 
+
+    # Output layer :
+    tf.keras.layers.Dense(NUM_CATEGORIES, activation="softmax")                                         # Add a dense output layer with 43 units 
+    ])
+
+    model.compile(optimizer='adam',                                                                     # Set additional model settings and compile
+              loss='categorical_crossentropy',
+              metrics=['accuracy'])
+
+    return model                                                                                        # Return model for training and testing
 
 
 if __name__ == "__main__":
